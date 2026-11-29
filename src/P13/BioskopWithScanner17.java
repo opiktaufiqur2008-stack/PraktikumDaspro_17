@@ -32,7 +32,7 @@ public class BioskopWithScanner17 {
 
                     if (baris >= 1 && baris <= 4 &&
                         kolom >= 1 && kolom <= 2) {
-                            
+
                         if (penonton[baris - 1][kolom - 1] == null) {
 
                             penonton[baris - 1][kolom - 1] = nama;
@@ -58,10 +58,12 @@ public class BioskopWithScanner17 {
                 }
             } else if (menu == 2) {
                 System.out.println("\n--- DAFTAR PENONTON ---");
+
                 for (int i = 0; i < penonton.length; i++) {
                     for (int j = 0; j < penonton[i].length; j++) {
+
                         if (penonton[i][j] == null) {
-                            System.out.print("[Kosong]\t");
+                            System.out.print("***\t");
                         } else {
                             System.out.print(penonton[i][j] + "\t");
                         }
