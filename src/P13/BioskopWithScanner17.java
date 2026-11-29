@@ -30,7 +30,16 @@ public class BioskopWithScanner17 {
                     kolom = opik.nextInt();
                     opik.nextLine();
 
-                    penonton[baris - 1][kolom - 1] = nama;
+                     if (baris >= 1 && baris <= 4 &&
+                        kolom >= 1 && kolom <= 2) {
+
+                        penonton[baris - 1][kolom - 1] = nama;
+                        System.out.println("Data penonton berhasil disimpan!");
+
+                    } else {
+                        System.out.println("Nomor baris atau kolom tidak tersedia!");
+                        continue;
+                    }
 
                     System.out.print("Input penonton lainnya? (y/n): ");
                     pilihan = opik.nextLine();
