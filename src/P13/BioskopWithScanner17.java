@@ -5,29 +5,59 @@ import java.util.Scanner;
 public class BioskopWithScanner17 {
     public static void main(String[] args) {
         Scanner opik = new Scanner(System.in);
-        int baris,kolom;
+        int baris,kolom,menu;
         String nama,pilihan;
         String[][]penonton = new String[4][2];
 
         while (true) {
-            System.out.print("Masukkan nama: ");
-            nama = opik.nextLine();
-
-            System.out.print("Masukkan baris: ");
-            baris = opik.nextInt();
-
-            System.out.print("Masukkan kolom: ");
-            kolom = opik.nextInt();
+            System.out.println("\n===== MENU BIOSKOP =====");
+            System.out.println("1. Input data penonton");
+            System.out.println("2. Tampilkan daftar penonton");
+            System.out.println("3. Exit");
+            System.out.print("Pilih menu: ");
+            menu = opik.nextInt();
             opik.nextLine();
 
-            penonton[baris - 1][kolom - 1] = nama;
+            if (menu == 1) {
+                while (true) {
+                    System.out.print("Masukkan nama: ");
+                    nama = opik.nextLine();
 
-            System.out.print("Input penonton lainnya? (y/n): ");
-            pilihan = opik.nextLine();
+                    System.out.print("Masukkan baris: ");
+                    baris = opik.nextInt();
 
-            if (pilihan.equalsIgnoreCase("n")) {
+                    System.out.print("Masukkan kolom: ");
+                    kolom = opik.nextInt();
+                    opik.nextLine();
+
+                    penonton[baris - 1][kolom - 1] = nama;
+
+                    System.out.print("Input penonton lainnya? (y/n): ");
+                    pilihan = opik.nextLine();
+
+                    if (pilihan.equalsIgnoreCase("n")) {
+                        break;
+                    }
+                }
+            } else if (menu == 2) {
+                System.out.println("\n--- DAFTAR PENONTON ---");
+                for (int i = 0; i < penonton.length; i++) {
+                    for (int j = 0; j < penonton[i].length; j++) {
+                        if (penonton[i][j] == null) {
+                            System.out.print("[Kosong]\t");
+                        } else {
+                            System.out.print(penonton[i][j] + "\t");
+                        }
+                    }
+                    System.out.println();
+                }
+            } else if (menu == 3) {
+                System.out.println("Program selesai.");
                 break;
+            } else {
+                System.out.println("Pilihan tidak tersedia!");
             }
         }
+        opik.close();
     }
 }
