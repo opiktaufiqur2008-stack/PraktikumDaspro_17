@@ -29,18 +29,32 @@ public class Kafe17 {
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
     }
+    public static int hitungDiskon(int total,String kodePromo,boolean isMember){
+        int diskon = 0;
+
+        // bagian A.
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskon = total * 50 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+        // bagian B.
+        if (isMember) {
+            diskon += total * 10 / 100;
+        }
+        return diskon;
+    }
     public static void main(String[] args) {
        Scanner opik = new Scanner(System.in);
+       boolean isMember = true;
        Menu("Andi", true, 15);
        int totalBayar = 0;
        String tambah = null;
-       // MODIFIKASI A:
-        // Menggunakan perulangan agar bisa memesan beberapa menu
+       
        do {
            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
            int pilihanMenu = opik.nextInt();
-            // MODIFIKASI B:
-            // Memeriksa apakah nomor menu tersedia
+
            if (pilihanMenu <1 || pilihanMenu >6) {
             System.out.println("Menu tidak tersedia");
             continue;
@@ -56,8 +70,19 @@ public class Kafe17 {
            tambah = opik.next();
         
        } while (tambah.equalsIgnoreCase("y"));
-       System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
-       
+        // bagian C.
+       System.out.println("\nTotal harga untuk pesanan Anda: Rp " + totalBayar);
+
+       System.out.print("Masukkan kode promo: ");
+       String kodePromo = opik.next();
+
+       int diskon = hitungDiskon(totalBayar, kodePromo, isMember);
+       int totalHarusDibayar = totalBayar - diskon;
+
+       System.out.println("\n===== RINCIAN PEMBAYARAN =====");
+       System.out.println("Total harga : Rp " + totalBayar);
+       System.out.println("Besar diskon: Rp " + diskon);
+       System.out.println("Total bayar : Rp " + totalHarusDibayar);
        opik.close();
     }
 }
