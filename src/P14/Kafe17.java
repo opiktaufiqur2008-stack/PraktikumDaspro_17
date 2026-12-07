@@ -1,5 +1,7 @@
 package P14;
 
+import java.util.Scanner;
+
 public class Kafe17 {
     public static void Menu(String namaPelanggan, boolean isMember,int jamKunjung) {
         System.out.println("\nSelamat datang, " + namaPelanggan + "!");
@@ -28,6 +30,18 @@ public class Kafe17 {
         return hargaTotal;
     }
     public static void main(String[] args) {
-        Menu(null, true, 0);
+       Scanner opik = new Scanner(System.in);
+       Menu("Andi", true, 15);
+
+       System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+       int pilihanMenu = opik.nextInt();
+       System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+       int banyakItem = opik.nextInt();
+       
+       int totalBayar = hitungTotalHarga17(pilihanMenu, banyakItem);
+       
+       System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
+       
+       opik.close();
     }
 }
