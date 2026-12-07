@@ -19,6 +19,6 @@ public class Kafe17 {
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
     public static void main(String[] args) {
-        Menu();
+        Menu("Taufiq", true);
     }
 }
