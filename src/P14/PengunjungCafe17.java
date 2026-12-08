@@ -9,8 +9,20 @@ public class PengunjungCafe17 {
             System.out.println("- " + nama);
        }
     }
+    static int hitungTotalBelanja(int... harga) {
+        int total = 0;
+
+        for (int h : harga) {
+            total += h;
+        }
+        return total;
+    }
     public static void main(String[] args) {
         String[] tamu = {"Ali", "Budi", "Citra"};
         daftarPengunjung(1, tamu);
+        System.out.println("\n=== TOTAL BELANJA ===");
+        System.out.println("1 barang: Rp" + hitungTotalBelanja(10000));
+        System.out.println("3 barang: Rp" + hitungTotalBelanja(10000, 15000, 20000));
+        System.out.println("5 barang: Rp" + hitungTotalBelanja(10000, 15000, 20000, 12000, 8000));
     }
 }
